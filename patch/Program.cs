@@ -13,8 +13,26 @@ namespace EternalTreePatcher;
 
 internal static class Program
 {
-    private const string DecryptedDir = @"..\decrypted_dlls";
     private const string OutDir = @"out";
+
+    private static string FindDecryptedDir()
+    {
+        var cwdPath = Path.GetFullPath(@"..\decrypted_dlls");
+        if (Directory.Exists(cwdPath)) return cwdPath;
+
+        var dir = AppContext.BaseDirectory;
+        for (int i = 0; i < 6; i++)
+        {
+            var candidate = Path.Combine(dir, "decrypted_dlls");
+            if (Directory.Exists(candidate)) return candidate;
+            var parent = Path.GetDirectoryName(dir);
+            if (parent == null) break;
+            dir = parent;
+        }
+
+        throw new DirectoryNotFoundException(
+            $"decrypted_dlls not found from {AppContext.BaseDirectory} or {Environment.CurrentDirectory}");
+    }
 
     private static readonly Regex RouteRe =
         new(@"^[a-z][a-zA-Z0-9]*\.[a-zA-Z][a-zA-Z0-9]*Handler\.[a-zA-Z][a-zA-Z0-9]*$",
@@ -77,13 +95,13 @@ internal static class Program
 
     private static IEnumerable<string> EnumerateDlls()
     {
-        var dir = Path.GetFullPath(DecryptedDir);
+        var dir = FindDecryptedDir();
         return Directory.EnumerateFiles(dir, "*.dll").OrderBy(f => f);
     }
 
     private static IEnumerable<string> EnumerateDecryptedDlls()
     {
-        var dir = Path.GetFullPath(DecryptedDir);
+        var dir = FindDecryptedDir();
         return Directory.EnumerateFiles(dir, "*_decrypted.dll").OrderBy(f => f);
     }
 
