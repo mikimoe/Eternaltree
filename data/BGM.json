@@ -1,0 +1,433 @@
+{
+  "1": [
+    {
+      "1": "Login",
+      "2": {
+        "1": "Login",
+        "2": {
+          "1": 86400,
+          "2": 900000
+        }
+      }
+    },
+    {
+      "1": "CreateRole",
+      "2": {
+        "1": "CreateRole",
+        "2": {
+          "1": 86400,
+          "2": 119002
+        }
+      }
+    },
+    {
+      "1": "MainInterfacePanel",
+      "2": {
+        "1": "MainInterfacePanel",
+        "2": [
+          {
+            "1": 21600,
+            "2": 119002
+          },
+          {
+            "1": 64800,
+            "2": 118002
+          },
+          {
+            "1": 86400,
+            "2": 119002
+          }
+        ]
+      }
+    },
+    {
+      "1": "StoreMainPanel",
+      "2": {
+        "1": "StoreMainPanel",
+        "2": {
+          "1": 86400,
+          "2": 700002
+        }
+      }
+    },
+    {
+      "1": "StoreGemPanel",
+      "2": {
+        "1": "StoreGemPanel",
+        "2": {
+          "1": 86400,
+          "2": 700002
+        }
+      }
+    },
+    {
+      "1": "StoreDetailsPanel",
+      "2": {
+        "1": "StoreDetailsPanel",
+        "2": {
+          "1": 86400,
+          "2": 700002
+        }
+      }
+    },
+    {
+      "1": "GachaPanel",
+      "2": {
+        "1": "GachaPanel",
+        "2": {
+          "1": 86400,
+          "2": 700002
+        }
+      }
+    },
+    {
+      "1": "GachaShowGetInformationPanel",
+      "2": {
+        "1": "GachaShowGetInformationPanel",
+        "2": {
+          "1": 86400,
+          "2": 7000031
+        }
+      }
+    },
+    {
+      "1": "GachaProbabilityPanel",
+      "2": {
+        "1": "GachaProbabilityPanel",
+        "2": {
+          "1": 86400,
+          "2": 7000031
+        }
+      }
+    },
+    {
+      "1": "MultiPlayerRoom",
+      "2": {
+        "1": "MultiPlayerRoom",
+        "2": {
+          "1": 86400,
+          "2": 800000
+        }
+      }
+    },
+    {
+      "1": "Loading",
+      "2": {
+        "1": "Loading",
+        "2": {
+          "1": 86400
+        }
+      }
+    },
+    {
+      "1": "BattleInfoPanel",
+      "2": {
+        "1": "BattleInfoPanel",
+        "2": {
+          "1": 86400,
+          "2": 18446744073709551615
+        }
+      }
+    },
+    {
+      "1": "PanelFightSuccessful",
+      "2": {
+        "1": "PanelFightSuccessful",
+        "2": {
+          "1": 86400,
+          "2": 18446744073709551615
+        }
+      }
+    },
+    {
+      "1": "BattleFailurePanel",
+      "2": {
+        "1": "BattleFailurePanel",
+        "2": {
+          "1": 86400,
+          "2": 18446744073709551615
+        }
+      }
+    },
+    {
+      "1": "BattleRevivalPopUp",
+      "2": {
+        "1": "BattleRevivalPopUp",
+        "2": {
+          "1": 86400,
+          "2": 18446744073709551615
+        }
+      }
+    },
+    {
+      "1": "Default",
+      "2": {
+        "1": "Default",
+        "2": [
+          {
+            "1": 21600,
+            "2": 119002
+          },
+          {
+            "1": 64800,
+            "2": 118002
+          },
+          {
+            "1": 86400,
+            "2": 119002
+          }
+        ]
+      }
+    },
+    {
+      "1": "PanelOutFight",
+      "2": {
+        "1": "PanelOutFight",
+        "2": {
+          "1": 86400,
+          "2": 18446744073709551615
+        }
+      }
+    },
+    {
+      "1": "ActiveStores",
+      "2": {
+        "1": "ActiveStores",
+        "2": {
+          "1": 86400,
+          "2": 18446744073709551615
+        }
+      }
+    },
+    {
+      "1": "ActiveScenariousPanels",
+      "2": {
+        "1": "ActiveScenariousPanels",
+        "2": {
+          "1": 86400,
+          "2": 18446744073709551615
+        }
+      }
+    },
+    {
+      "1": "ActivePlotTasks",
+      "2": {
+        "1": "ActivePlotTasks",
+        "2": {
+          "1": 86400,
+          "2": 18446744073709551615
+        }
+      }
+    },
+    {
+      "1": "ChallengeMulti",
+      "2": {
+        "1": "ChallengeMulti",
+        "2": {
+          "1": 86400,
+          "2": 18446744073709551615
+        }
+      }
+    },
+    {
+      "1": "ChallengeBoss",
+      "2": {
+        "1": "ChallengeBoss",
+        "2": {
+          "1": 86400,
+          "2": 18446744073709551615
+        }
+      }
+    },
+    {
+      "1": "HolySubjugate",
+      "2": {
+        "1": "HolySubjugate",
+        "2": {
+          "1": 86400,
+          "2": 137001
+        }
+      }
+    },
+    {
+      "1": "SelTowerPanel",
+      "2": {
+        "1": "SelTowerPanel",
+        "2": {
+          "1": 86400,
+          "2": 138001
+        }
+      }
+    },
+    {
+      "1": "TownDemonTower",
+      "2": {
+        "1": "TownDemonTower",
+        "2": {
+          "1": 86400,
+          "2": 138001
+        }
+      }
+    },
+    {
+      "1": "BattleContainerItemsShowPanel",
+      "2": {
+        "1": "BattleContainerItemsShowPanel",
+        "2": {
+          "1": 86400,
+          "2": 18446744073709551615
+        }
+      }
+    },
+    {
+      "1": "GeneralActivityPanel",
+      "2": {
+        "1": "GeneralActivityPanel",
+        "2": {
+          "1": 86400,
+          "2": 18446744073709551615
+        }
+      }
+    },
+    {
+      "1": "GeneralActivityBossPanel",
+      "2": {
+        "1": "GeneralActivityBossPanel",
+        "2": {
+          "1": 86400,
+          "2": 18446744073709551615
+        }
+      }
+    },
+    {
+      "1": "GeneralActivityChallengePanel",
+      "2": {
+        "1": "GeneralActivityChallengePanel",
+        "2": {
+          "1": 86400,
+          "2": 18446744073709551615
+        }
+      }
+    },
+    {
+      "1": "PanelValentine",
+      "2": {
+        "1": "PanelValentine",
+        "2": {
+          "1": 86400,
+          "2": 18446744073709551615
+        }
+      }
+    },
+    {
+      "1": "KinnaraPreparePanel",
+      "2": {
+        "1": "KinnaraPreparePanel",
+        "2": {
+          "1": 86400,
+          "2": 18446744073709551615
+        }
+      }
+    },
+    {
+      "1": "KinnaraPanel",
+      "2": {
+        "1": "KinnaraPanel",
+        "2": {
+          "1": 86400,
+          "2": 18446744073709551615
+        }
+      }
+    },
+    {
+      "1": "KinnaraBattlePanel",
+      "2": {
+        "1": "KinnaraBattlePanel",
+        "2": {
+          "1": 86400,
+          "2": 18446744073709551615
+        }
+      }
+    },
+    {
+      "1": "PanelKinnaraFinish",
+      "2": {
+        "1": "PanelKinnaraFinish",
+        "2": {
+          "1": 86400,
+          "2": 18446744073709551615
+        }
+      }
+    },
+    {
+      "1": "PanelKinnaraRoom",
+      "2": {
+        "1": "PanelKinnaraRoom",
+        "2": {
+          "1": 86400,
+          "2": 18446744073709551615
+        }
+      }
+    },
+    {
+      "1": "slotMachineEntrancePanel",
+      "2": {
+        "1": "slotMachineEntrancePanel",
+        "2": {
+          "1": 86400,
+          "2": 18446744073709551615
+        }
+      }
+    },
+    {
+      "1": "GeneralActivityExtraPanel",
+      "2": {
+        "1": "GeneralActivityExtraPanel",
+        "2": {
+          "1": 86400,
+          "2": 18446744073709551615
+        }
+      }
+    },
+    {
+      "1": "PanelGuildBattleSet",
+      "2": {
+        "1": "PanelGuildBattleSet",
+        "2": {
+          "1": 86400,
+          "2": 18446744073709551615
+        }
+      }
+    },
+    {
+      "1": "SummerFestivalPanel",
+      "2": {
+        "1": "SummerFestivalPanel",
+        "2": {
+          "1": 86400,
+          "2": 18446744073709551615
+        }
+      }
+    },
+    {
+      "1": "GeneralActivitySpecialPanel117",
+      "2": {
+        "1": "GeneralActivitySpecialPanel117",
+        "2": {
+          "1": 86400,
+          "2": 18446744073709551615
+        }
+      }
+    },
+    {
+      "1": "GeneralActivitySpecialPopup117",
+      "2": {
+        "1": "GeneralActivitySpecialPopup117",
+        "2": {
+          "1": 86400,
+          "2": 18446744073709551615
+        }
+      }
+    }
+  ]
+}

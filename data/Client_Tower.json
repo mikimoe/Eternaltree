@@ -1,0 +1,52 @@
+{
+  "1": {
+    "1": 1,
+    "2": "e5f7ef2fe6f7ef2fe7f7ef2fe8f7ef2fe9f7ef2feaf7ef2febf7ef2fecf7ef2fedf7ef2feef7ef2feff7ef2ff0f7ef2ff1f7ef2ff2f7ef2ff3f7ef2ff4f7ef2ff5f7ef2ff6f7ef2ff7f7ef2ff8f7ef2ff9f7ef2ffaf7ef2ffbf7ef2ffcf7ef2ffdf7ef2ffef7ef2ffff7ef2f80f8ef2f81f8ef2f82f8ef2f83f8ef2f84f8ef2f85f8ef2f86f8ef2f87f8ef2f88f8ef2f89f8ef2f8af8ef2f8bf8ef2f8cf8ef2f8df8ef2f8ef8ef2f8ff8ef2f90f8ef2f91f8ef2f92f8ef2f93f8ef2f94f8ef2f95f8ef2f96f8ef2fa1c8f02fa2c8f02fa3c8f02fa4c8f02fa5c8f02fa6c8f02fa7c8f02fa8c8f02fa9c8f02faac8f02fddc8f02fdec8f02fdfc8f02fe0c8f02fe1c8f02fe2c8f02fe3c8f02fe4c8f02fe5c8f02fe6c8f02f",
+    "3": "ba06bb06",
+    "4": 2,
+    "5": 1400045,
+    "6": 4000001
+  },
+  "2": {
+    "1": 2,
+    "2": "d9c6f02fdac6f02fdbc6f02fdcc6f02fddc6f02fdec6f02fdfc6f02fe0c6f02fe1c6f02fe2c6f02fe3c6f02fe4c6f02fe5c6f02fe6c6f02fe7c6f02fe8c6f02fe9c6f02feac6f02febc6f02fecc6f02fedc6f02feec6f02fefc6f02ff0c6f02ff1c6f02ff2c6f02ff3c6f02ff4c6f02ff5c6f02ff6c6f02ff7c6f02ff8c6f02ff9c6f02ffac6f02ffbc6f02ffcc6f02ffdc6f02ffec6f02fffc6f02f80c7f02f81c7f02f82c7f02f83c7f02f84c7f02f85c7f02f86c7f02f87c7f02f88c7f02f89c7f02f8ac7f02fbfc8f02fc0c8f02fc1c8f02fc2c8f02fc3c8f02fc4c8f02fc5c8f02fc6c8f02fc7c8f02fc8c8f02fe7c8f02fe8c8f02fe9c8f02feac8f02febc8f02fecc8f02fedc8f02feec8f02fefc8f02ff0c8f02f",
+    "3": "be06bf06",
+    "4": 3,
+    "5": 1400060,
+    "6": 4000001
+  },
+  "3": {
+    "1": 3,
+    "2": "8bc7f02f8cc7f02f8dc7f02f8ec7f02f8fc7f02f90c7f02f91c7f02f92c7f02f93c7f02f94c7f02f95c7f02f96c7f02f97c7f02f98c7f02f99c7f02f9ac7f02f9bc7f02f9cc7f02f9dc7f02f9ec7f02f9fc7f02fa0c7f02fa1c7f02fa2c7f02fa3c7f02fa4c7f02fa5c7f02fa6c7f02fa7c7f02fa8c7f02fa9c7f02faac7f02fabc7f02facc7f02fadc7f02faec7f02fafc7f02fb0c7f02fb1c7f02fb2c7f02fb3c7f02fb4c7f02fb5c7f02fb6c7f02fb7c7f02fb8c7f02fb9c7f02fbac7f02fbbc7f02fbcc7f02fb5c8f02fb6c8f02fb7c8f02fb8c8f02fb9c8f02fbac8f02fbbc8f02fbcc8f02fbdc8f02fbec8f02ff1c8f02ff2c8f02ff3c8f02ff4c8f02ff5c8f02ff6c8f02ff7c8f02ff8c8f02ff9c8f02ffac8f02f",
+    "3": {
+      "104": 833
+    },
+    "4": 4,
+    "5": 1400061,
+    "6": 4000001
+  },
+  "4": {
+    "1": 4,
+    "2": "bdc7f02fbec7f02fbfc7f02fc0c7f02fc1c7f02fc2c7f02fc3c7f02fc4c7f02fc5c7f02fc6c7f02fc7c7f02fc8c7f02fc9c7f02fcac7f02fcbc7f02fccc7f02fcdc7f02fcec7f02fcfc7f02fd0c7f02fd1c7f02fd2c7f02fd3c7f02fd4c7f02fd5c7f02fd6c7f02fd7c7f02fd8c7f02fd9c7f02fdac7f02fdbc7f02fdcc7f02fddc7f02fdec7f02fdfc7f02fe0c7f02fe1c7f02fe2c7f02fe3c7f02fe4c7f02fe5c7f02fe6c7f02fe7c7f02fe8c7f02fe9c7f02feac7f02febc7f02fecc7f02fedc7f02feec7f02fabc8f02facc8f02fadc8f02faec8f02fafc8f02fb0c8f02fb1c8f02fb2c8f02fb3c8f02fb4c8f02ffbc8f02ffcc8f02ffdc8f02ffec8f02fffc8f02f80c9f02f81c9f02f82c9f02f83c9f02f84c9f02f",
+    "3": "bc06bd06",
+    "4": 1,
+    "5": 1400086,
+    "6": 4000001
+  },
+  "5": {
+    "1": 5,
+    "2": "efc7f02ff0c7f02ff1c7f02ff2c7f02ff3c7f02ff4c7f02ff5c7f02ff6c7f02ff7c7f02ff8c7f02ff9c7f02ffac7f02ffbc7f02ffcc7f02ffdc7f02ffec7f02fffc7f02f80c8f02f81c8f02f82c8f02f83c8f02f84c8f02f85c8f02f86c8f02f87c8f02f88c8f02f89c8f02f8ac8f02f8bc8f02f8cc8f02f8dc8f02f8ec8f02f8fc8f02f90c8f02f91c8f02f92c8f02f93c8f02f94c8f02f95c8f02f96c8f02f97c8f02f98c8f02f99c8f02f9ac8f02f9bc8f02f9cc8f02f9dc8f02f9ec8f02f9fc8f02fa0c8f02fc9c8f02fcac8f02fcbc8f02fccc8f02fcdc8f02fcec8f02fcfc8f02fd0c8f02fd1c8f02fd2c8f02f85c9f02f86c9f02f87c9f02f88c9f02f89c9f02f8ac9f02f8bc9f02f8cc9f02f8dc9f02f8ec9f02f",
+    "3": "c406c506",
+    "4": 6,
+    "5": 1400088,
+    "6": 4000001
+  },
+  "6": {
+    "1": 6,
+    "2": "97f8ef2f98f8ef2f99f8ef2f9af8ef2f9bf8ef2f9cf8ef2f9df8ef2f9ef8ef2f9ff8ef2fa0f8ef2fa1f8ef2fa2f8ef2fa3f8ef2fa4f8ef2fa5f8ef2fa6f8ef2fa7f8ef2fa8f8ef2fa9f8ef2faaf8ef2fabf8ef2facf8ef2fadf8ef2faef8ef2faff8ef2fb0f8ef2fb1f8ef2fb2f8ef2fb3f8ef2fb4f8ef2fb5f8ef2fb6f8ef2fb7f8ef2fb8f8ef2fb9f8ef2fbaf8ef2fbbf8ef2fbcf8ef2fbdf8ef2fbef8ef2fbff8ef2fc0f8ef2fc1f8ef2fc2f8ef2fc3f8ef2fc4f8ef2fc5f8ef2fc6f8ef2fc7f8ef2fc8f8ef2fd3c8f02fd4c8f02fd5c8f02fd6c8f02fd7c8f02fd8c8f02fd9c8f02fdac8f02fdbc8f02fdcc8f02f8fc9f02f90c9f02f91c9f02f92c9f02f93c9f02f94c9f02f95c9f02f96c9f02f97c9f02f98c9f02f",
+    "3": "c206c306",
+    "4": 5,
+    "5": 1400046,
+    "6": 4000001
+  }
+}

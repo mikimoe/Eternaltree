@@ -1,0 +1,273 @@
+{
+  "1": [
+    {
+      "1": "GachaPagePanel",
+      "2": {
+        "1": "GachaPagePanel"
+      }
+    },
+    {
+      "1": "GarageCharacterInfoPanel",
+      "2": {
+        "1": "GarageCharacterInfoPanel",
+        "2": 1
+      }
+    },
+    {
+      "1": "PanelMainJob",
+      "2": {
+        "1": "PanelMainJob",
+        "2": 2
+      }
+    },
+    {
+      "1": "GarageWeaponInfoPanel",
+      "2": {
+        "1": "GarageWeaponInfoPanel",
+        "2": 3
+      }
+    },
+    {
+      "1": "GarageCoreInfoPanel",
+      "2": {
+        "1": "GarageCoreInfoPanel",
+        "2": 4
+      }
+    },
+    {
+      "1": "GarageSummonInfoPanel",
+      "2": {
+        "1": "GarageSummonInfoPanel",
+        "2": 5
+      }
+    },
+    {
+      "1": "PanelTeam",
+      "2": {
+        "1": "PanelTeam",
+        "2": 6
+      }
+    },
+    {
+      "1": "PanelTask",
+      "2": {
+        "1": "PanelTask",
+        "2": 7
+      }
+    },
+    {
+      "1": "MultiBattleChoosePanel",
+      "2": {
+        "1": "MultiBattleChoosePanel",
+        "2": 8,
+        "3": 1
+      }
+    },
+    {
+      "1": "PanelAttackChapter",
+      "2": {
+        "1": "PanelAttackChapter",
+        "2": 8
+      }
+    },
+    {
+      "1": "StoreMainPanel",
+      "2": {
+        "1": "StoreMainPanel",
+        "2": 10
+      }
+    },
+    {
+      "1": "WorkShop",
+      "2": {
+        "1": "WorkShop",
+        "2": 11
+      }
+    },
+    {
+      "1": "Element",
+      "2": {
+        "1": "Element",
+        "2": 1,
+        "4": 3
+      }
+    },
+    {
+      "1": "ChaUpgrade",
+      "2": {
+        "1": "ChaUpgrade",
+        "2": 1,
+        "3": 1
+      }
+    },
+    {
+      "1": "JobType",
+      "2": {
+        "1": "JobType",
+        "2": 2,
+        "3": 1,
+        "4": 2
+      }
+    },
+    {
+      "1": "JobCommonSkill",
+      "2": {
+        "1": "JobCommonSkill",
+        "2": 2,
+        "3": 1,
+        "4": 6
+      }
+    },
+    {
+      "1": "Support",
+      "2": {
+        "1": "Support",
+        "2": 2,
+        "3": 2
+      }
+    },
+    {
+      "1": "WeaponType",
+      "2": {
+        "1": "WeaponType",
+        "2": 3,
+        "4": 1
+      }
+    },
+    {
+      "1": "CoreBase",
+      "2": {
+        "1": "CoreBase",
+        "2": 4
+      }
+    },
+    {
+      "1": "CoreType",
+      "2": {
+        "1": "CoreType",
+        "2": 4,
+        "4": 1
+      }
+    },
+    {
+      "1": "SummonType",
+      "2": {
+        "1": "SummonType",
+        "2": 5,
+        "4": 1
+      }
+    },
+    {
+      "1": "LeaderElement",
+      "2": {
+        "1": "LeaderElement",
+        "2": 6,
+        "4": 1
+      }
+    },
+    {
+      "1": "SourceStage",
+      "2": {
+        "1": "SourceStage",
+        "2": 8,
+        "4": 1
+      }
+    },
+    {
+      "1": "SummonBattle",
+      "2": {
+        "1": "SummonBattle",
+        "2": 8,
+        "3": 1
+      }
+    },
+    {
+      "1": "SandwormBattle",
+      "2": {
+        "1": "SandwormBattle",
+        "2": 8,
+        "3": 1,
+        "4": 1
+      }
+    },
+    {
+      "1": "UseBurstSkill",
+      "2": {
+        "1": "UseBurstSkill",
+        "2": 9,
+        "3": 1,
+        "4": 1
+      }
+    },
+    {
+      "1": "SkillAndBuff",
+      "2": {
+        "1": "SkillAndBuff",
+        "2": 9,
+        "3": 1,
+        "4": 2
+      }
+    },
+    {
+      "1": "SummonCall",
+      "2": {
+        "1": "SummonCall",
+        "2": 9,
+        "3": 1,
+        "4": 3
+      }
+    },
+    {
+      "1": "SummonStay",
+      "2": {
+        "1": "SummonStay",
+        "2": 9,
+        "3": 1,
+        "4": 4
+      }
+    },
+    {
+      "1": "BattleUseItem",
+      "2": {
+        "1": "BattleUseItem",
+        "2": 9,
+        "3": 1,
+        "4": 5
+      }
+    },
+    {
+      "1": "SpecialAction",
+      "2": {
+        "1": "SpecialAction",
+        "2": 9,
+        "3": 2,
+        "4": 2
+      }
+    },
+    {
+      "1": "ODBK",
+      "2": {
+        "1": "ODBK",
+        "2": 9,
+        "3": 2,
+        "4": 3
+      }
+    },
+    {
+      "1": "StoreDetailsPanel",
+      "2": {
+        "1": "StoreDetailsPanel",
+        "2": 10
+      }
+    },
+    {
+      "1": "CultivationGuidePlugCore",
+      "2": {
+        "1": "CultivationGuidePlugCore",
+        "2": 6,
+        "3": 2,
+        "4": 3
+      }
+    }
+  ]
+}
