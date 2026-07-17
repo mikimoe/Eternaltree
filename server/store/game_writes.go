@@ -69,6 +69,166 @@ func (s *Store) addCurrency(uid int64, col string, delta int) (int, error) {
 	return cur, err
 }
 
+type CharDef struct {
+	ID       int
+	MaxLevel int
+	MaxStage int
+	MaxTrust int
+	SkinID   int
+}
+
+func (s *Store) EnsureAllCharacters(uid int64, defs []CharDef) error {
+	now := time.Now().Unix()
+	tx, err := s.db.Begin()
+	if err != nil {
+		return err
+	}
+	defer tx.Rollback()
+	for _, d := range defs {
+		if d.ID == 0 {
+			continue
+		}
+		skinID := d.SkinID
+		if skinID == 0 {
+			skinID = d.ID
+		}
+		if _, err := tx.Exec(
+			`INSERT INTO player_characters
+			 (uid, character_id, level, exp, evolution, get_time, skin_id, stage, trust_level, trust, reward_level)
+			 VALUES (?, ?, ?, 0, 3, ?, ?, ?, ?, 0, 0)
+			 ON CONFLICT(uid, character_id) DO UPDATE SET
+			 level=excluded.level, evolution=excluded.evolution, stage=excluded.stage, trust_level=excluded.trust_level`,
+			uid, d.ID, d.MaxLevel, now, skinID, d.MaxStage, d.MaxTrust); err != nil {
+			return err
+		}
+	}
+	return tx.Commit()
+}
+
+type WeaponDef struct {
+	ID       int
+	MaxLevel int
+	MaxStage int
+	MaxSklv  int
+}
+
+func (s *Store) EnsureAllWeapons(uid int64, defs []WeaponDef) error {
+	now := time.Now().Unix()
+	tx, err := s.db.Begin()
+	if err != nil {
+		return err
+	}
+	defer tx.Rollback()
+	for _, d := range defs {
+		if d.ID == 0 {
+			continue
+		}
+		uniqueID := fmt.Sprintf("wp_%d", d.ID)
+		evo := d.MaxStage
+		if evo <= 0 {
+			evo = 5
+		}
+		if _, err := tx.Exec(
+			`INSERT INTO player_weapons
+			 (uid, unique_id, weapon_id, level, exp, evolution, skill_level, get_time)
+			 VALUES (?, ?, ?, ?, 0, ?, ?, ?)
+			 ON CONFLICT(uid, unique_id) DO UPDATE SET
+			 level=excluded.level, evolution=excluded.evolution, skill_level=excluded.skill_level`,
+			uid, uniqueID, d.ID, d.MaxLevel, evo, d.MaxSklv, now); err != nil {
+			return err
+		}
+	}
+	return tx.Commit()
+}
+
+type SummonDef struct {
+	ID       int
+	MaxStage int
+}
+
+func (s *Store) EnsureAllSummons(uid int64, defs []SummonDef) error {
+	now := time.Now().Unix()
+	tx, err := s.db.Begin()
+	if err != nil {
+		return err
+	}
+	defer tx.Rollback()
+	for _, d := range defs {
+		if d.ID == 0 {
+			continue
+		}
+		uniqueID := fmt.Sprintf("sm_%d", d.ID)
+		evo := d.MaxStage
+		if evo <= 0 {
+			evo = 6
+		}
+		if _, err := tx.Exec(
+			`INSERT INTO player_summons
+			 (uid, unique_id, summon_id, evolution, locked, get_time, talent)
+			 VALUES (?, ?, ?, ?, 0, ?, ?)
+			 ON CONFLICT(uid, unique_id) DO UPDATE SET
+			 evolution=excluded.evolution, talent=excluded.talent`,
+			uid, uniqueID, d.ID, evo, now, evo); err != nil {
+			return err
+		}
+	}
+	return tx.Commit()
+}
+
+func (s *Store) EnsureAllItems(uid int64, itemIDs []int, count int) error {
+	if count <= 0 {
+		count = 9999
+	}
+	tx, err := s.db.Begin()
+	if err != nil {
+		return err
+	}
+	defer tx.Rollback()
+	for _, id := range itemIDs {
+		if id == 0 {
+			continue
+		}
+		if _, err := tx.Exec(
+			`INSERT INTO player_items (uid, item_id, count) VALUES (?, ?, ?)
+			 ON CONFLICT(uid, item_id) DO UPDATE SET count=excluded.count`,
+			uid, id, count); err != nil {
+			return err
+		}
+	}
+	return tx.Commit()
+}
+
+func (s *Store) EnsureAllBattleProgress(uid int64, stageIDs []int) error {
+	tx, err := s.db.Begin()
+	if err != nil {
+		return err
+	}
+	defer tx.Rollback()
+	stmt, err := tx.Prepare(
+		`INSERT INTO player_progress (uid, key, value) VALUES (?, ?, 1)
+		 ON CONFLICT(uid, key) DO UPDATE SET value=1`)
+	if err != nil {
+		return err
+	}
+	defer stmt.Close()
+	for _, id := range stageIDs {
+		if id == 0 {
+			continue
+		}
+		if _, err := stmt.Exec(uid, fmt.Sprintf("clear_%d", id)); err != nil {
+			return err
+		}
+	}
+	return tx.Commit()
+}
+
+func (s *Store) EnsureMaxPlayerLevel(uid int64, exp int, legendRank int, legendRankExp int) error {
+	_, err := s.db.Exec(
+		`UPDATE player_roles SET exp=?, legend_rank=?, legend_rank_exp=? WHERE uid=?`,
+		exp, legendRank, legendRankExp, uid)
+	return err
+}
+
 func (s *Store) UpsertCharacter(uid int64, charID int, fields map[string]any) error {
 	now := time.Now().Unix()
 	_, err := s.db.Exec(

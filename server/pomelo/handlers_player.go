@@ -29,7 +29,7 @@ func RegisterPlayerHandlers(r *Router, st *store.Store, t *config.Tables) {
 	r.Register(R_logic_player_buyTicket, handleBuyTicket(st))
 	r.Register(R_logic_player_getPlayerAge, handleGetPlayerAge(st))
 	r.Register(R_logic_player_getLastReturnTime, handleGetLastReturnTime)
-	r.Register(R_logic_player_getLegendRank, handleGetLegendRank)
+	r.Register(R_logic_player_getLegendRank, handleGetLegendRank(st))
 	r.Register(R_logic_player_getLevelBattleInfo, handleGetLevelBattleInfo)
 	r.Register(R_logic_player_goodComment, handleGoodComment)
 	r.Register(R_logic_player_upPlayerTalent, handleUpPlayerTalent)
@@ -253,11 +253,20 @@ func handleGetLastReturnTime(ctx *Context) (any, error) {
 	return okResp(map[string]any{"lastReturnTime": int(time.Now().Unix())}), nil
 }
 
-func handleGetLegendRank(ctx *Context) (any, error) {
-	return okResp(map[string]any{
-		"legendRank":    uint(0),
-		"legendRankExp": uint(0),
-	}), nil
+func handleGetLegendRank(st *store.Store) HandlerFunc {
+	return func(ctx *Context) (any, error) {
+		role, err := st.GetPlayerRole(ctx.UID)
+		if err != nil || role == nil {
+			return okResp(map[string]any{
+				"legendRank":    uint(0),
+				"legendRankExp": uint(0),
+			}), nil
+		}
+		return okResp(map[string]any{
+			"legendRank":    uint(role.LegendRank),
+			"legendRankExp": uint(role.LegendRankExp),
+		}), nil
+	}
 }
 
 func handleGetLevelBattleInfo(ctx *Context) (any, error) {

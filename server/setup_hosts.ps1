@@ -7,6 +7,9 @@ $domains = @(
     "l1-prod-static.yjzs.orlesh.com"
     "l2-prod-static.yjzs.orlesh.com"
     "l3-prod-static.yjzs.orlesh.com"
+    "l1-prod-version.yjzs.orlesh.com"
+    "l1-prod-patch.yjzs.orlesh.com"
+    "pserver.api.orlesh.com"
 )
 
 function Enable-Hosts {

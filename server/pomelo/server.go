@@ -67,6 +67,7 @@ func (s *Server) handleConn(c net.Conn) {
 			slog.Warn("pomelo conn panic", "remote", c.RemoteAddr(), "err", r)
 		}
 	}()
+	slog.Info("pomelo conn accepted", "remote", c.RemoteAddr())
 	ss := &session{conn: c, rd: bufio.NewReaderSize(c, 32*1024), router: s.router}
 	defer func() {
 		if ss.uid != 0 {
@@ -82,14 +83,16 @@ func (s *Server) handleConn(c net.Conn) {
 		pkgType, body, err := ss.readPackage()
 		if err != nil {
 			if err != io.EOF {
-				slog.Debug("pomelo conn closed", "remote", remote, "err", err)
+				slog.Info("pomelo conn closed", "remote", remote, "err", err)
 			}
 			return
 		}
 		switch pkgType {
 		case PkgHandshake:
-			slog.Info("pomelo handshake", "remote", remote)
-			ss.send(PkgHandshake, HandshakeResponse())
+			hs := HandshakeResponse()
+			slog.Info("pomelo handshake req", "remote", remote, "reqBody", string(body))
+			slog.Info("pomelo handshake resp", "remote", remote, "respBody", string(hs))
+			ss.send(PkgHandshake, hs)
 		case PkgHandshakeAck:
 			slog.Info("pomelo handshake ack", "remote", remote)
 		case PkgHeartbeat:
@@ -132,9 +135,10 @@ func (s *session) send(pkgType byte, body []byte) {
 func (s *session) handleData(body []byte) {
 	msg, err := DecodeMessage(body)
 	if err != nil {
-		slog.Warn("pomelo decode message", "err", err)
+		slog.Warn("pomelo decode message", "err", err, "raw", body)
 		return
 	}
+	slog.Info("pomelo req", "route", msg.Route, "msgId", msg.ID, "type", msg.Type, "body", string(msg.Body))
 	ctx := &Context{
 		Msg: msg,
 		UID: s.uid,
@@ -161,5 +165,7 @@ func (s *session) handleData(body []byte) {
 	if err != nil {
 		return
 	}
-	s.send(PkgData, EncodeResponse(msg.ID, respBody))
+	encoded := EncodeResponse(msg.ID, respBody)
+	slog.Info("pomelo resp", "route", msg.Route, "msgId", msg.ID, "body", string(respBody), "encodedHex", fmt.Sprintf("%x", encoded))
+	s.send(PkgData, encoded)
 }

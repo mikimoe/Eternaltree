@@ -18,7 +18,7 @@ const (
 )
 
 var (
-	aesKey = mustB64Decode(AppIDB64) // 32 bytes
+	aesKey = mustB64Decode(AppIDB64)  // 32 bytes
 	aesIV  = mustB64Decode(AppKeyB64) // 16 bytes
 )
 
@@ -35,16 +35,16 @@ const (
 	PomeloHeartbeat        = 30
 )
 
-const GameVersion = "2.6.101"
+const GameVersion = "2.4.201"
 
 var (
-	GameRoot   = filepath.Join("..", "..", "..")
-	AssetRoot  = filepath.Join(GameRoot, "eternaltree_Data", "StreamingAssets", "aa")
-	DataDir    = "data"
-	DBPath     = filepath.Join(DataDir, "eternaltree.db")
-	JSONDir    = filepath.Join("..", "extract", "data_json")
-	CertFile   = "cert.pem"
-	KeyFile    = "key.pem"
+	GameRoot  = filepath.Join("..", "..", "..")
+	AssetRoot = filepath.Join(GameRoot, "eternaltree_Data", "StreamingAssets", "aa")
+	DataDir   = "data"
+	DBPath    = filepath.Join(DataDir, "eternaltree.db")
+	JSONDir   = filepath.Join("..", "extract", "data_json")
+	CertFile  = "cert.pem"
+	KeyFile   = "key.pem"
 )
 
 type RemoteConfig struct {

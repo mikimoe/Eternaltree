@@ -10,13 +10,18 @@ import (
 )
 
 func (s *Server) versionsJSON(w http.ResponseWriter, r *http.Request) {
+	versionKey := "winnew" + config.GameVersion
 	resp := map[string]any{
-		"apis":            []string{fmt.Sprintf("http://127.0.0.1:%d/", config.HTTPPort)},
-		"cdns":            []string{fmt.Sprintf("http://127.0.0.1:%d/", config.CDNPort)},
-		"wl":              []string{},
-		"intercept":       []string{},
-		"ipWl":            []string{},
-		"checkMaintaince": false,
+		versionKey: map[string]any{
+			"version":         versionKey,
+			"appver":          config.GameVersion,
+			"api":             []string{"https://l1-prod-version.yjzs.orlesh.com/getConnector.nd"},
+			"cdn":             []string{"https://l1-prod-patch.yjzs.orlesh.com/prod/obt/ios"},
+			"announcement":    "https://l1-prod-static.yjzs.orlesh.com/notices.json",
+			"runmarquee":      "https://l1-prod-static.yjzs.orlesh.com/tickers.json",
+			"sdkUrl":          "https://pserver.api.orlesh.com/",
+			"checkMaintaince": false,
+		},
 	}
 	w.Header().Set("Content-Type", "application/json")
 	json.NewEncoder(w).Encode(resp)

@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"log/slog"
+	"strconv"
 	"time"
 
 	"eternaltree-ps/config"
@@ -186,9 +187,143 @@ func handleEnterGame(st *store.Store, t *config.Tables) HandlerFunc {
 			return map[string]any{"code": uint(401), "errMsg": uint(1)}, nil
 		}
 		slog.Info("pomelo enterGame", "uid", ctx.UID)
-		pushAllData(ctx, st, ctx.UID)
+		if exp, lr, lrexp := buildMaxPlayerLevel(t); exp > 0 {
+			if err := st.EnsureMaxPlayerLevel(ctx.UID, exp, lr, lrexp); err != nil {
+				slog.Warn("ensure max player level", "uid", ctx.UID, "err", err)
+			}
+		}
+		defs := buildAllCharDefs(t)
+		if err := st.EnsureAllCharacters(ctx.UID, defs); err != nil {
+			slog.Warn("ensure all characters", "uid", ctx.UID, "err", err)
+		}
+		if wdefs := buildAllWeaponDefs(t); len(wdefs) > 0 {
+			if err := st.EnsureAllWeapons(ctx.UID, wdefs); err != nil {
+				slog.Warn("ensure all weapons", "uid", ctx.UID, "err", err)
+			}
+		}
+		if sdefs := buildAllSummonDefs(t); len(sdefs) > 0 {
+			if err := st.EnsureAllSummons(ctx.UID, sdefs); err != nil {
+				slog.Warn("ensure all summons", "uid", ctx.UID, "err", err)
+			}
+		}
+		if itemIDs := buildAllItemIDs(t); len(itemIDs) > 0 {
+			if err := st.EnsureAllItems(ctx.UID, itemIDs, 9999); err != nil {
+				slog.Warn("ensure all items", "uid", ctx.UID, "err", err)
+			}
+		}
+		if stageIDs := buildAllBattleStageIDs(t); len(stageIDs) > 0 {
+			if err := st.EnsureAllBattleProgress(ctx.UID, stageIDs); err != nil {
+				slog.Warn("ensure battle progress", "uid", ctx.UID, "err", err)
+			}
+		}
+		pushAllData(ctx, st, ctx.UID, t)
 		return map[string]any{"code": uint(200), "errMsg": uint(0)}, nil
 	}
+}
+
+func buildAllCharDefs(t *config.Tables) []store.CharDef {
+	tbl := t.Get("Character")
+	if tbl == nil {
+		return nil
+	}
+	defs := make([]store.CharDef, 0, len(tbl.Entries))
+	for id, e := range tbl.Entries {
+		cid, err := strconv.Atoi(id)
+		if err != nil {
+			continue
+		}
+		defs = append(defs, store.CharDef{
+			ID:       cid,
+			MaxLevel: tableInt(e, "12"),
+			MaxStage: tableInt(e, "13"),
+			MaxTrust: tableInt(e, "36"),
+			SkinID:   tableInt(e, "32"),
+		})
+	}
+	return defs
+}
+
+func buildAllWeaponDefs(t *config.Tables) []store.WeaponDef {
+	tbl := t.Get("WeaponConfig")
+	if tbl == nil {
+		return nil
+	}
+	defs := make([]store.WeaponDef, 0, len(tbl.Entries))
+	for id, e := range tbl.Entries {
+		wid, err := strconv.Atoi(id)
+		if err != nil {
+			continue
+		}
+		defs = append(defs, store.WeaponDef{
+			ID:       wid,
+			MaxLevel: tableInt(e, "10"),
+			MaxStage: tableInt(e, "12"),
+			MaxSklv:  tableInt(e, "11"),
+		})
+	}
+	return defs
+}
+
+func buildAllSummonDefs(t *config.Tables) []store.SummonDef {
+	tbl := t.Get("Summons")
+	if tbl == nil {
+		return nil
+	}
+	defs := make([]store.SummonDef, 0, len(tbl.Entries))
+	for id, e := range tbl.Entries {
+		sid, err := strconv.Atoi(id)
+		if err != nil {
+			continue
+		}
+		defs = append(defs, store.SummonDef{
+			ID:       sid,
+			MaxStage: tableInt(e, "5"),
+		})
+	}
+	return defs
+}
+
+func buildAllItemIDs(t *config.Tables) []int {
+	tbl := t.Get("Item")
+	if tbl == nil {
+		return nil
+	}
+	out := make([]int, 0, len(tbl.Entries))
+	for id := range tbl.Entries {
+		if n, err := strconv.Atoi(id); err == nil {
+			out = append(out, n)
+		}
+	}
+	return out
+}
+
+func buildAllBattleStageIDs(t *config.Tables) []int {
+	tbl := t.Get("Client_BattleStage")
+	if tbl == nil {
+		return nil
+	}
+	out := make([]int, 0, len(tbl.Entries))
+	for id := range tbl.Entries {
+		if n, err := strconv.Atoi(id); err == nil {
+			out = append(out, n)
+		}
+	}
+	return out
+}
+
+func buildMaxPlayerLevel(t *config.Tables) (exp int, legendRank int, legendRankExp int) {
+	tbl := t.Get("PlayerLevelConfig")
+	if tbl == nil {
+		return 0, 0, 0
+	}
+	for id, entry := range tbl.Entries {
+		n, err := strconv.Atoi(id)
+		if err != nil || n >= 150 {
+			continue
+		}
+		exp += tableInt(entry, "2")
+	}
+	return exp, 999, 99900000
 }
 
 func buildInitConfig(t *config.Tables) store.InitConfig {
